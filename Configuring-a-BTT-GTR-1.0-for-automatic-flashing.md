@@ -79,7 +79,7 @@ Now, you need to choose a flashing protocol, in this paradigm we are choosing DF
 #define USB_PROTOCOL_DFU            // Fast, standardized, compatible. Will require a customized driver in windows (see: https://bit.ly/3gzkopp)
 //#define USB_PROTOCOL_HID            // No specialized driver needed in windows. Slower, works only with HID-Flash tool (see: https://bit.ly/34JPXdt)
 ```
-The default choice for the device's ID is `USB_DEVICE_USE_STM_ID`, which is the same ID with the internal bootloader's USB device. Since these two will never connect to the host at the same time, this is a safe choice, which also has a default driver in windows (so we don't need to create a new driver with the libusbK wizard mentioned above). The second choice (`USB_DEVICE_USE_STLINK_ID`) is the ID of the ST-Link/V2 device, and it is the default device ID hardcoded into PlatformIO's DFU upload protocol implementation. This means that, if you use this ID you won't have to modify PlatformIO to directly upload a firmware to the board, but you will need to create a driver for it in windows, using the libusbK Driver Install Creation Wizard (which will also require you to boot windows with driver signature check disabled in order to install it, see Windows driver addendum).
+The default choice for the device's ID is `USB_DEVICE_USE_STM_ID`, which is the same ID with the internal bootloader's USB device. Since these two will never connect to the host at the same time, this is a safe choice, which also has a default driver in windows (so we don't need to create a new driver with the libusbK wizard mentioned above). The second choice (`USB_DEVICE_USE_STLINK_ID`) is the ID of the ST-Link/V2 device, and it is the default device ID hardcoded into PlatformIO's DFU upload protocol implementation. This means that, if you use this ID you won't have to modify PlatformIO to directly upload a firmware to the board, but you will need to create a driver for it in windows, using the libusbK Driver Install Creation Wizard (which will also require you to boot windows with driver signature check disabled in order to install it, see Addendum B - Windows DFU device driver).
 
 Configuration is now complete. Make sure you select the right build environment in PlatformIO:
 
@@ -103,7 +103,7 @@ If you are going to use the internal STM32 Bootloader to flash it, follow these 
 
 The board must be powered up and connected to a host (PC, RPi). Using a jumper wire, connect the lower end of R3 to a 3.3V pin (in the photo, the upper left pin of the ESP8266 connector, but many other options are available, like the ST-Link header's rightmost pin, or any other pin marked as 3.3V). This needs a steady hand, since *you must avoid making contact with the jumper wire anywhere else on the board, a mistake that might destroy your board immediately*. Keeping the pin high, press and release the reset button (lower right) and then remove the jumper wire. Now the board is in system memory boot mode.
 
-Open a command prompt (or powershell, same exact command parameters are used in the linux version of the tool), navigate to the folder you placed DFU-Util.exe and execute the following:
+Open a command prompt (or powershell; same exact parameters also apply to the linux version of the tool), navigate to the folder you placed DFU-Util.exe in, and execute the following:
 `.\dfu-util.exe -l`
 The result should be the following:
 
