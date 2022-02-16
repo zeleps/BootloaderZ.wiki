@@ -180,3 +180,13 @@ To do this, you'll need two wires to connect the RPi and the GTR. (to be continu
 
 ## Addendum A: Backing up the stock bootloader
 
+The simplest option is to download the stock bootloader from [GadgetAngel's excellent bootloader repository](https://github.com/GadgetAngel/BTT_SKR_13_14_14T_SD-DFU-Bootloader/tree/main/bootloader_bin/backed_up_original_bootloaders/GTR%20V1.0) and have it at hand for flashing.
+
+If you want to create your own backup, and you have an ST-Link device, use the STM32 ST-Link Utility to dump the first 32K (0x8000 bytes) of flash, from address 0x08000000 to 0x08007FFF (this is a safe length, the bootloader is smaller, but to determine the actual size you need to figure it out visually from the contents of flash memory). 
+
+If you don't have an ST-Link, follow the instructions in [step 4](#4-flashing-bootloader-z) to enter the STM32 bootloader mode and use the following command to create a dump of the bootloader:
+```
+.\dfu-util.exe -U stock_bootloader_backup.bin --dfuse-address 0x08000000:0x8000
+```
+
+If you ever need to revert to this (e.g. if Bootloader-Z does not work, or you just want to go back), follow the instructions in [step 4](#4-flashing-bootloader-z), but use the backup binary (or the one downloaded from GadgetAngel's repository) instead of the Bootloader-Z firmware.bin.
