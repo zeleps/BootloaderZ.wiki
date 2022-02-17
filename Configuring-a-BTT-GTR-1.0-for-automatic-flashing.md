@@ -101,7 +101,7 @@ If you are going to use the internal STM32 Bootloader to flash it, follow these 
 
 ![image](https://user-images.githubusercontent.com/39417467/154296660-22283400-798e-4881-bdfb-dba0ba27d4e2.png)
 
-The board must be powered up and connected to a host (PC, RPi). Using a jumper wire, connect the lower end of R3 to a 3.3V pin (in the photo, the upper left pin of the ESP8266 connector, but many other options are available, like the ST-Link header's rightmost pin, or any other pin marked as 3.3V). This needs a steady hand, since *you must avoid making contact with the jumper wire anywhere else on the board, a mistake that might destroy your board immediately*. Keeping the pin high, press and release the reset button (lower right) and then remove the jumper wire. Now the board is in system memory boot mode.
+The board must be powered up and connected to a host (PC, RPi). Using a jumper wire, connect the lower end of R3 to a 3.3V pin (in the photo, the upper left pin of the ESP8266 connector, but many other options are available, like the ST-Link header's rightmost pin, or any other pin marked 3.3V). This needs a steady hand, since *you must avoid making contact with the jumper wire anywhere else on the board, a mistake that might destroy your board immediately*. Keeping the pin high, press and release the reset button (lower right) and then remove the jumper wire. Now the board is in system memory boot mode.
 
 Open a command prompt (or powershell; same exact parameters also apply to the linux version of the tool), navigate to the folder you placed DFU-Util.exe in, and execute the following:
 `.\dfu-util.exe -l`
