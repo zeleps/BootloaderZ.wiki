@@ -14,7 +14,7 @@ We start with a GTR board and a Raspberry Pi running OctoPi. We already have a U
 - [VSCode](https://code.visualstudio.com/) and [PlatformIO](https://docs.platformio.org/en/latest//integration/ide/vscode.html) extensions for VSCode
 - If we want to connect the GTR board to a windows host in DFU mode, we'll also need Driver Install Creator Wizard from [libusbK](https://bit.ly/3gzkopp)
 
-## 2. Research
+## 2. Background
 
 There are two ways to flash a new bootloader to the board:
 
