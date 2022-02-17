@@ -184,14 +184,14 @@ As shown in the following pictures, the blue wire connects RPi's GPIO18 pin to E
 ![image](https://user-images.githubusercontent.com/39417467/154575092-e80a5c98-9c56-41a2-954d-46daf00d2d8f.png)
 ![image](https://user-images.githubusercontent.com/39417467/154574160-b0f6603a-db67-4edc-aadf-b7adce3cf1aa.png)
 
-As you can see in the last picture, and since my setup includes a RepRap LCD (so EXP1 and EXP2 IDC headers are not free), I used 2 10-pin IDC connectors to inject my jumper wires on the LCD ribbon cables.
+As you can see in the last picture, and since my setup includes a RepRap LCD (so EXP1 and EXP2 IDC headers are not free), I used 2 10-pin IDC connectors to inject my jumper wires on the LCD ribbon cables. This way I can enter DFU boot mode both manually (from my LCD controls) and through RPi GPIO control.
 
 After you wire your respective pins, all you need is the [RPi GPIO Utility](http://wiringpi.com/the-gpio-utility/) and something similar to the following script:
 
 ```
 #!/bin/bash
 
-pio -g mode 18 out
+gpio -g mode 18 out
 gpio -g write 18 0   # PA15 -> low
 
 sleep .1
