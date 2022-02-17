@@ -176,7 +176,39 @@ If you're seeing this, all has gone well and your board is ready to flash a new 
 
 ## 5. Setting up Raspberry Pi for automatic flashing
 
-To do this, you'll need two wires to connect the RPi and the GTR. (to be continued)
+To do this, you'll need two wires to connect the RPi and the GTR.
+
+As shown in the following pictures, the blue wire connects RPi's GPIO18 pin to EXP1's PA15 (LCD button pin), and the orange wire connects RPi's GPIO17 pin to EXP2's RST (reset) pin:
+
+![image](https://user-images.githubusercontent.com/39417467/154574766-07ec78ab-1b6a-46c4-9ad8-38abb3eee45e.png)
+![image](https://user-images.githubusercontent.com/39417467/154575092-e80a5c98-9c56-41a2-954d-46daf00d2d8f.png)
+![image](https://user-images.githubusercontent.com/39417467/154574160-b0f6603a-db67-4edc-aadf-b7adce3cf1aa.png)
+
+As you can see in the last picture, and since my setup includes a RepRap LCD (so EXP1 and EXP2 IDC headers are not free), I used 2 10-pin IDC connectors to inject my jumper wires on the LCD ribbon cables.
+
+After you wire your respective pins, all you need is the [RPi GPIO Utility](http://wiringpi.com/the-gpio-utility/) and something similar to the following script:
+
+```
+#!/bin/bash
+
+pio -g mode 18 out
+gpio -g write 18 0   # PA15 -> low
+
+sleep .1
+
+gpio -g mode 17 out
+gpio -g write 17 1   # RST -> high
+gpio -g write 17 0   # RST -> low
+gpio -g mode 17 in
+
+sleep .2
+
+gpio -g mode 18 in   # PA15 -> high
+
+sleep 2
+
+dfu-util -D [path to firmware binary]/firmware.bin --dfuse-address 0x08008000:leave
+```
 
 ## Addendum A: Backing up the stock bootloader
 
