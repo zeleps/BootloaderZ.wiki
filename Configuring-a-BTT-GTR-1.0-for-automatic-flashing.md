@@ -1,5 +1,3 @@
-# Under construction
-
 This page covers all the aspects of implementing automatic firmware flashing on a BTT GTR 1.0 board, but could provide insights into other board implementations as well.
 
 ### WARNING: This page contains instructions to perform operations that can easily damage your board if not done properly. Make sure you understand what is needed, how to do it properly, and be aware of any differences between the process described below and your own version of hardware / software. PROCEED AT YOUR OWN RISK!
