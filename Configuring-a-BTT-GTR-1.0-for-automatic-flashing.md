@@ -7,7 +7,7 @@ This page covers all the aspects of implementing automatic firmware flashing on 
 We start with a GTR board and a Raspberry Pi running OctoPi. We already have a USB connection between the RPi and GTR, and the intention is to control GTR's reset pin and an additional pin that will act as a trigger for booting into DFU mode, through RPi's GPIO. 
 
 - 2 jumper wires to connect an RST pin and an input pin (lots of candidate pins) to RPi's GPIO
-- 1 jumper wire to start GTR in internal bootloader mode OR and ST-Link/V2 compatible device
+- 1 jumper wire to start GTR in internal bootloader mode OR an ST-Link/V2 compatible device
 - [DFU-Util](https://github.com/Stefan-Schmidt/dfu-util) for flashing stuff (if using ST-Link, also [STM32 ST-Link Utility](https://www.st.com/en/development-tools/stsw-link004.html))
 - [VSCode](https://code.visualstudio.com/) and [PlatformIO](https://docs.platformio.org/en/latest//integration/ide/vscode.html) extensions for VSCode
 - If we want to connect the GTR board to a windows host in DFU mode, we'll also need Driver Install Creator Wizard from [libusbK](https://bit.ly/3gzkopp)
